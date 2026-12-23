@@ -1,0 +1,6 @@
+{
+  "name": "SYNORA",
+  "description": "SYNORA — Intelligent Meetings. Better Collaboration. AI-powered virtual meeting platform with 3D attention analytics, username-based invitations, and NLP toxicity mitigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

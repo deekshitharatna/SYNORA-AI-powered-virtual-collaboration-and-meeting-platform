@@ -1,0 +1,31 @@
+# SYNORA Python AI Microservice — Phase 4.1 (Real-Time Face Detection)
+# Lightweight dependencies required for Phase 4.1:
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+numpy>=1.26.0,<2.0.0
+opencv-python-headless>=4.10.0,<4.12.0
+
+# Phase 4.4: Local CPU-friendly NLP toxicity classification & Speech-to-Text (zero PyTorch)
+faster-whisper>=1.1.0,<2.0.0
+onnxruntime>=1.19.0,<2.0.0
+tokenizers>=0.20.0,<1.0.0
+huggingface-hub>=0.26.0,<1.0.0
+
+# Optional primary detector backend (MediaPipe BlazeFace short-range, model confidence).
+# Note: Do not install mediapipe's full transitive deps on headless Linux without libGL.so.1,
+# because mediapipe pulls GUI opencv-contrib-python (overwriting opencv-python-headless) plus
+# unused jax/jaxlib/sounddevice. Run `python3 ai-service/bootstrap.py` to install both cleanly,
+# or install manually after this file (runtime deps first, then mediapipe with --no-deps):
+#   pip install --only-binary=:all: absl-py "attrs>=19.1.0" "flatbuffers>=2.0" "protobuf>=4.25.3,<5" "matplotlib<3.10" "numpy>=1.26.0,<2.0.0"
+#   pip install --only-binary=:all: --no-deps mediapipe==0.10.21
+# Without MediaPipe, SYNORA automatically uses OpenCV's bundled Haar cascade detector.
+
+# Development / test dependencies (for running pytest in ai-service/tests):
+# pytest>=8.3.0,<9.0.0
+# httpx>=0.27.0,<1.0.0
+
+# Reserved for future phases (NOT required in Phase 4.4):
+# tensorflow>=2.16.0
+# transformers>=4.40.0
+# torch>=2.2.0

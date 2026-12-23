@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Exact SYNORA White + Dark Navy + Sky Blue Design Tokens */
+  --color-canvas: #FFFFFF;
+  --color-surface: #F0F9FF;
+  --color-card: #F0F9FF;
+  --color-sidebar: #F0F9FF;
+  --color-soft-blue: #E0F2FE;
+  --color-sky-accent: #38BDF8;
+  --color-primary: #0284C7;
+  --color-primary-hover: #0369A1;
+  --color-primary-dark: #0F172A;
+  --color-navy: #0F172A;
+  --color-ink: #0F172A;
+  --color-secondary: #334155;
+  --color-muted: #334155;
+  --color-border: #E2E8F0;
+}
+
+:root {
+  --synora-bg-main: #FFFFFF;
+  --synora-bg-card: #F0F9FF;
+  --synora-bg-soft-blue: #E0F2FE;
+  --synora-accent-sky: #38BDF8;
+  --synora-primary: #0284C7;
+  --synora-primary-hover: #0369A1;
+  --synora-text-primary: #0F172A;
+  --synora-text-secondary: #334155;
+  --synora-border: #E2E8F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--synora-bg-main);
+    color: var(--synora-text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--synora-bg-main);
+    color: var(--synora-text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  :where(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle custom scrollbars for live meeting side panels and stage */
+.synora-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.synora-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.synora-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.synora-scroll::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.synora-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #38BDF8;
+}
+
+/* Styled native progress bar used by live microphone level diagnostics */
+progress.synora-meter {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background-color: #E0F2FE;
+}
+
+progress.synora-meter::-webkit-progress-bar {
+  background-color: #E0F2FE;
+  border-radius: 9999px;
+}
+
+progress.synora-meter::-webkit-progress-value {
+  background-color: #0284C7;
+  border-radius: 9999px;
+  transition: width 75ms ease-out;
+}
+
+progress.synora-meter::-moz-progress-bar {
+  background-color: #0284C7;
+  border-radius: 9999px;
+}
+
+@keyframes synora-reaction-float {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.72);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(0) scale(1.12);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-56px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-82px) scale(0.94);
+  }
+}
+
+.animate-reaction-float {
+  animation: synora-reaction-float 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reaction-float {
+    animation-duration: 2.4s;
+    animation-name: synora-reaction-fade;
+  }
+
+  @keyframes synora-reaction-fade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
